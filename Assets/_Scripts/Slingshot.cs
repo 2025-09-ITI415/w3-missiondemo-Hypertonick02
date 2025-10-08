@@ -61,16 +61,18 @@ public class Slingshot : MonoBehaviour{
     Vector3 projPos = launchPos + mouseDelta;
     projectile.transform.position = projPos;
 
-    if(Input.GetMouseButtonUp(0)){
+      if (Input.GetMouseButtonUp(0))
+      {
 
-        aimingMode = false;
-        Rigidbody projRB = projectile.GetComponent<Rigidbody>();
-        projRB.isKinematic = false;
-        projRB.collisionDetectionMode = CollisionDetectionMode.Continuous;
-        projRB.linearVelocity = -mouseDelta * velocityMult;
-        FollowCam.POI = projectile;
-        Instantiate<GameObject>(projLinePrefab, projectile.transform);
-        projectile = null;
+         aimingMode = false;
+         Rigidbody projRB = projectile.GetComponent<Rigidbody>();
+         projRB.isKinematic = false;
+         projRB.collisionDetectionMode = CollisionDetectionMode.Continuous;
+         projRB.linearVelocity = -mouseDelta * velocityMult;
+         FollowCam.POI = projectile;
+         Instantiate<GameObject>(projLinePrefab, projectile.transform);
+         projectile = null;
+        MissionDemolition.SHOT_FIRED(); 
     }
  }
 }
